@@ -22,6 +22,14 @@ export default function Lab6(app) {
     const todos = await todosDao.findAllTodos();
     res.json(todos);
   });
+  app.get("/lab6/todos/:id", async (req, res) => {
+    const todo = await todosDao.findTodoById(req.params.id);
+    if (!todo) {
+      res.sendStatus(404);
+      return;
+    }
+    res.json(todo);
+  });
   app.post("/lab6/todos", async (req, res) => {
     const todo = await todosDao.createTodo(req.body);
     res.json(todo);
