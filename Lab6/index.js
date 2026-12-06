@@ -13,6 +13,12 @@ export default function Lab6(app) {
   });
 
   app.get("/lab6/todos", async (req, res) => {
+    const { completed } = req.query;
+    if (completed) {
+      const todos = await todosDao.findTodosByCompleted(completed === "true");
+      res.json(todos);
+      return;
+    }
     const todos = await todosDao.findAllTodos();
     res.json(todos);
   });

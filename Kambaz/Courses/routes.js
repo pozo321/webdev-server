@@ -9,6 +9,10 @@ export default function CourseRoutes(app) {
     const courses = await dao.findAllCourses();
     res.json(courses);
   };
+  const createCourse = async (req, res) => {
+    const course = await dao.createCourse(req.body);
+    res.json(course);
+  };
   const deleteCourse = async (req, res) => {
     const { courseId } = req.params;
     await enrollmentsDao.unenrollAllUsersFromCourse(courseId);
@@ -31,6 +35,7 @@ export default function CourseRoutes(app) {
     res.json(users);
   };
   app.get("/api/courses", findAllCourses);
+  app.post("/api/courses", createCourse);
   app.put("/api/courses/:courseId", updateCourse);
   app.delete("/api/courses/:courseId", deleteCourse);
   app.get("/api/courses/:cid/users", findUsersForCourse);
