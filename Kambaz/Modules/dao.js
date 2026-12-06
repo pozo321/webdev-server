@@ -12,9 +12,15 @@ export default function ModulesDao() {
   function deleteModule(moduleId) {
     return model.deleteOne({ _id: moduleId });
   }
+  function deleteModulesForCourse(courseId) {
+    return model.deleteMany({ course: courseId });
+  }
   async function updateModule(moduleId, moduleUpdates) {
     await model.updateOne({ _id: moduleId }, { $set: moduleUpdates });
     return model.findById(moduleId);
   }
-  return { findModulesForCourse, createModule, deleteModule, updateModule };
+  return {
+    findModulesForCourse, createModule, deleteModule,
+    deleteModulesForCourse, updateModule,
+  };
 }

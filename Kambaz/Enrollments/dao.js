@@ -1,4 +1,5 @@
 import model from "./model.js";
+import { isFaculty } from "../roles.js";
 
 export default function EnrollmentsDao() {
   async function findCoursesForUser(userId) {
@@ -16,7 +17,7 @@ export default function EnrollmentsDao() {
   }
   async function enrollUserInCourse(userId, courseId) {
     const _id = `${userId}-${courseId}`;
-    const existing = await model.findById(_id);
+    const existing = await model.findOne({ user: userId, course: courseId });
     if (existing) {
       return existing; // already enrolled: do not create a duplicate
     }
@@ -28,8 +29,19 @@ export default function EnrollmentsDao() {
   function unenrollAllUsersFromCourse(courseId) {
     return model.deleteMany({ course: courseId });
   }
+  async function isEnrolled(userId, courseId) {
+    return (await model.findOne({ user: userId, course: courseId })) !== null;
+  }
+  // Faculty and admin may look at any course (answers stay hidden unless they manage it).
+  // Everyone else must be enrolled in the course.
+  async function canViewCourse(user, courseId) {
+    return isFaculty(user) || (await isEnrolled(user._id, courseId));
+  }
+  function unenrollUserFromAllCourses(userId) {
+    return model.deleteMany({ user: userId });
+  }
   return {
-    findCoursesForUser, findUsersForCourse, enrollUserInCourse,
+    isEnrolled, canViewCourse, unenrollUserFromAllCourses, findCoursesForUser, findUsersForCourse, enrollUserInCourse,
     unenrollUserFromCourse, unenrollAllUsersFromCourse,
   };
 }

@@ -1,0 +1,239 @@
+[
+  {
+    "_id": "q-rocket-basics",
+    "course": "RS101",
+    "title": "Rocket Basics Quiz",
+    "description": "<p>Check the basics of rocket propulsion.</p>",
+    "published": true,
+    "quizType": "Graded Quiz",
+    "points": 5,
+    "assignmentGroup": "Quizzes",
+    "shuffleAnswers": true,
+    "timeLimit": 20,
+    "multipleAttempts": true,
+    "howManyAttempts": 3,
+    "showCorrectAnswers": true,
+    "accessCode": "",
+    "oneQuestionAtATime": true,
+    "webcamRequired": false,
+    "lockQuestionsAfterAnswering": false,
+    "questions": [
+      {
+        "_id": "q1-1",
+        "type": "Multiple Choice",
+        "title": "Rocket fuel",
+        "points": 2,
+        "question": "<p>Which of these is a common liquid rocket propellant?</p>",
+        "choices": [
+          {
+            "_id": "q1-1a",
+            "text": "Liquid oxygen and kerosene",
+            "correct": true
+          },
+          {
+            "_id": "q1-1b",
+            "text": "Water and salt",
+            "correct": false
+          },
+          {
+            "_id": "q1-1c",
+            "text": "Wood and air",
+            "correct": false
+          },
+          {
+            "_id": "q1-1d",
+            "text": "Sand",
+            "correct": false
+          }
+        ],
+        "correctAnswer": true,
+        "answers": []
+      },
+      {
+        "_id": "q1-2",
+        "type": "True/False",
+        "title": "Newton's third law",
+        "points": 1,
+        "question": "<p>A rocket moves forward because its exhaust pushes back.</p>",
+        "choices": [],
+        "correctAnswer": true,
+        "answers": []
+      },
+      {
+        "_id": "q1-3",
+        "type": "Fill in the Blank",
+        "title": "Exhaust",
+        "points": 2,
+        "question": "<p>Hot gas leaves the rocket through the ______.</p>",
+        "choices": [],
+        "correctAnswer": true,
+        "answers": [
+          "nozzle",
+          "exhaust nozzle"
+        ]
+      }
+    ],
+    "availableDate": "2026-11-01T00:00:00.000Z",
+    "dueDate": "2027-05-31T23:59:00.000Z",
+    "untilDate": "2027-06-30T23:59:00.000Z"
+  },
+  {
+    "_id": "q-propulsion-survey",
+    "course": "RS101",
+    "title": "Propulsion Survey",
+    "description": "<p>Tell us what you know about propulsion.</p>",
+    "published": false,
+    "quizType": "Graded Survey",
+    "points": 2,
+    "assignmentGroup": "Quizzes",
+    "shuffleAnswers": true,
+    "timeLimit": 20,
+    "multipleAttempts": false,
+    "howManyAttempts": 1,
+    "showCorrectAnswers": true,
+    "accessCode": "",
+    "oneQuestionAtATime": true,
+    "webcamRequired": false,
+    "lockQuestionsAfterAnswering": false,
+    "questions": [
+      {
+        "_id": "q2-1",
+        "type": "Multiple Choice",
+        "title": "Favorite engine",
+        "points": 1,
+        "question": "<p>Which engine type interests you most?</p>",
+        "choices": [
+          {
+            "_id": "q2-1a",
+            "text": "Solid",
+            "correct": true
+          },
+          {
+            "_id": "q2-1b",
+            "text": "Liquid",
+            "correct": false
+          },
+          {
+            "_id": "q2-1c",
+            "text": "Hybrid",
+            "correct": false
+          }
+        ],
+        "correctAnswer": true,
+        "answers": []
+      },
+      {
+        "_id": "q2-2",
+        "type": "True/False",
+        "title": "Prior experience",
+        "points": 1,
+        "question": "<p>You have built a model rocket before.</p>",
+        "choices": [],
+        "correctAnswer": false,
+        "answers": []
+      }
+    ]
+  },
+  {
+    "_id": "q-old-launch",
+    "course": "RS101",
+    "title": "Old Launch Quiz",
+    "description": "<p>This quiz is closed.</p>",
+    "published": true,
+    "quizType": "Graded Quiz",
+    "points": 1,
+    "assignmentGroup": "Quizzes",
+    "shuffleAnswers": true,
+    "timeLimit": 20,
+    "multipleAttempts": false,
+    "howManyAttempts": 1,
+    "showCorrectAnswers": true,
+    "accessCode": "",
+    "oneQuestionAtATime": true,
+    "webcamRequired": false,
+    "lockQuestionsAfterAnswering": false,
+    "questions": [
+      {
+        "_id": "q3-1",
+        "type": "True/False",
+        "title": "Launch day",
+        "points": 1,
+        "question": "<p>Rockets launch only in good weather.</p>",
+        "choices": [],
+        "correctAnswer": true,
+        "answers": []
+      }
+    ],
+    "untilDate": "2026-11-15T23:59:00.000Z"
+  },
+  {
+    "_id": "q-aero-check",
+    "course": "RS102",
+    "title": "Aerodynamics Check",
+    "description": "<p>Open now.</p>",
+    "published": true,
+    "quizType": "Graded Quiz",
+    "points": 3,
+    "assignmentGroup": "Quizzes",
+    "shuffleAnswers": true,
+    "timeLimit": 20,
+    "multipleAttempts": false,
+    "howManyAttempts": 1,
+    "showCorrectAnswers": true,
+    "accessCode": "",
+    "oneQuestionAtATime": true,
+    "webcamRequired": false,
+    "lockQuestionsAfterAnswering": false,
+    "questions": [
+      {
+        "_id": "q4-1",
+        "type": "Multiple Choice",
+        "title": "Lift",
+        "points": 1,
+        "question": "<p>What creates lift on a wing?</p>",
+        "choices": [
+          {
+            "_id": "q4-1a",
+            "text": "Air moving faster over the top",
+            "correct": true
+          },
+          {
+            "_id": "q4-1b",
+            "text": "Magnets",
+            "correct": false
+          },
+          {
+            "_id": "q4-1c",
+            "text": "Gravity",
+            "correct": false
+          }
+        ],
+        "correctAnswer": true,
+        "answers": []
+      },
+      {
+        "_id": "q4-2",
+        "type": "True/False",
+        "title": "Drag",
+        "points": 1,
+        "question": "<p>Drag slows an aircraft down.</p>",
+        "choices": [],
+        "correctAnswer": true,
+        "answers": []
+      },
+      {
+        "_id": "q4-3",
+        "type": "Fill in the Blank",
+        "title": "Airfoil",
+        "points": 1,
+        "question": "<p>The cross-section shape of a wing is called an ______.</p>",
+        "choices": [],
+        "correctAnswer": true,
+        "answers": [
+          "airfoil"
+        ]
+      }
+    ],
+    "availableDate": "2027-05-01T00:00:00.000Z"
+  }
+]

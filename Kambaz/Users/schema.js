@@ -18,6 +18,15 @@ const userSchema = new mongoose.Schema(
     lastActivity: String,
     totalActivity: String,
   },
-  { collection: "users" },
+  {
+    collection: "users",
+    // the password never leaves the server: every user JSON drops it
+    toJSON: {
+      transform: (doc, user) => {
+        delete user.password;
+        return user;
+      },
+    },
+  },
 );
 export default userSchema;

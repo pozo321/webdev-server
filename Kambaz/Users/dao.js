@@ -9,7 +9,9 @@ export default function UsersDao() {
   const findAllUsers = () => model.find();
   const findUsersByRole = (role) => model.find({ role });
   const findUsersByPartialName = (partialName) => {
-    const regex = new RegExp(partialName, "i"); // 'i' makes it case-insensitive
+    // escape special characters so the text is searched as typed, not as a pattern
+    const escaped = partialName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const regex = new RegExp(escaped, "i"); // 'i' makes it case-insensitive
     return model.find({
       $or: [{ firstName: { $regex: regex } }, { lastName: { $regex: regex } }],
     });
@@ -19,7 +21,7 @@ export default function UsersDao() {
   const findUserByCredentials = (username, password) =>
     model.findOne({ username, password });
   const updateUser = (userId, user) =>
-    model.updateOne({ _id: userId }, { $set: user });
+    model.updateOne({ _id: userId }, { $set: user }, { runValidators: true });
   const deleteUser = (userId) => model.findByIdAndDelete(userId);
   return {
     createUser, findAllUsers, findUsersByRole, findUsersByPartialName,

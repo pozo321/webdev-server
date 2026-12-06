@@ -12,12 +12,15 @@ export default function AssignmentsDao() {
   function deleteAssignment(assignmentId) {
     return model.deleteOne({ _id: assignmentId });
   }
+  function deleteAssignmentsForCourse(courseId) {
+    return model.deleteMany({ course: courseId });
+  }
   async function updateAssignment(assignmentId, assignmentUpdates) {
     await model.updateOne({ _id: assignmentId }, { $set: assignmentUpdates });
     return model.findById(assignmentId);
   }
   return {
     findAssignmentsForCourse, createAssignment,
-    deleteAssignment, updateAssignment,
+    deleteAssignment, deleteAssignmentsForCourse, updateAssignment,
   };
 }

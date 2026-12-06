@@ -9,12 +9,18 @@ export default function CoursesDao() {
     const newCourse = { ...course, _id: uuidv4() };
     return model.create(newCourse);
   }
+  function findCourseById(courseId) {
+    return model.findById(courseId);
+  }
+  function findCoursesByAuthor(userId) {
+    return model.find({ author: userId });
+  }
   function deleteCourse(courseId) {
     return model.deleteOne({ _id: courseId });
   }
   async function updateCourse(courseId, courseUpdates) {
-    await model.updateOne({ _id: courseId }, { $set: courseUpdates });
+    await model.updateOne({ _id: courseId }, { $set: courseUpdates }, { runValidators: true });
     return model.findById(courseId);
   }
-  return { findAllCourses, createCourse, deleteCourse, updateCourse };
+  return { findAllCourses, findCourseById, findCoursesByAuthor, createCourse, deleteCourse, updateCourse };
 }

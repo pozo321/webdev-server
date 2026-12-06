@@ -1,7 +1,9 @@
 import AssignmentsDao from "./dao.js";
+import CoursesDao from "../Courses/dao.js";
 
 export default function AssignmentRoutes(app) {
   const dao = AssignmentsDao();
+  const coursesDao = CoursesDao();
   const findAssignmentsForCourse = async (req, res) => {
     const { courseId } = req.params;
     const assignments = await dao.findAssignmentsForCourse(courseId);
@@ -9,6 +11,10 @@ export default function AssignmentRoutes(app) {
   };
   const createAssignmentForCourse = async (req, res) => {
     const { courseId } = req.params;
+    if (!(await coursesDao.findCourseById(courseId))) {
+      res.status(404).json({ message: "Course not found" });
+      return;
+    }
     const assignment = { ...req.body, course: courseId };
     const newAssignment = await dao.createAssignment(assignment);
     res.json(newAssignment);
